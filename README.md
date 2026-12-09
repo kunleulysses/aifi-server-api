@@ -1,19 +1,17 @@
-# ⚙️ AI-Fi :: Server API (The Communications Hub)
+# AI-Fi Server API
 
-## 🌌 Overview
-The **Server API** is the routing gateway of the AI-Fi organism. It handles all intra-cluster communication and provides the data endpoints used by the Web Client.
+The Server API is the gateway role in the original AI-Fi cluster design. Its overview describes routing between the web client and persistence layer, access checks and requests to worker services.
 
-## 🧠 Role & Responsibility
-- **Data Routing**: Facilitates requests between the Web Client and the Persistence Layer.
-- **Access Control**: Validates authentication tokens for cluster-wide service access.
-- **Backend Service**: Provides a unified API layer for triggering worker tasks.
+[Read the original server overview](docs/original-overview.md) · [Web client archive](https://github.com/kunleulysses/aifi-web-client)
 
-## 📂 File Manifest
-- `package.json`: Contains backend dependencies for the API service.
-- `snap/`: (System-level) Core runtime snaps for the Ubuntu environment.
+### What the archive establishes
 
-## 🚀 Restoration Deep Dive
-1. **Provision**: Ubuntu 22.04 instance.
-2. **Setup**: `npm install` your API framework dependencies.
-3. **Environment**: Ensure the API has the database credentials and endpoint IPs configured.
-4. **Daemonization**: Run as a managed service via PM2 or systemd.
+The historical overview records responsibilities and an intended service setup. This snapshot contains documentation. Reproducing the service would require the router or application entry point, its dependency manifest and a configuration contract describing its connections.
+
+A clone can list the tracked application inputs alongside the overview.
+
+```sh
+git ls-files -- docs/original-overview.md package.json 'src/**' 'server/**' 'snap/**'
+```
+
+The overview is the only matching file in this revision. No API endpoints or access-control behavior have been verified from this repository.
